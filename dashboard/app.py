@@ -365,17 +365,8 @@ with st.sidebar:
 
     st.divider()
 
-    api_url = st.text_input(
-
-        "Transaction API",
-
-        value=DEFAULT_API_URL,
-
-        help="Existing FastAPI endpoint; only used for transaction screening.",
-
-    )
-
-    timeout = st.slider("Backend timeout (seconds)", 5, 45, 15)
+    api_url = DEFAULT_API_URL
+    timeout = 15
 
     st.caption("Demo prototype · No real payment is initiated or blocked.")
 
