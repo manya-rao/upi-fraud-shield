@@ -699,21 +699,22 @@ if page == "Home":
 
 
 
+    
     st.markdown(
-
-        """<div class='hero'><div class='eyebrow'>Pause · Check · Proceed safely</div>
-
-        <div class='hero-title'>A safer decision starts<br/>before you tap.</div>
-
-        <div class='hero-copy'>Check a payment, understand a money request,
-
-        spot OTP/PIN pressure, or review a suspicious message — all in one
-
-        guided experience.</div></div>""",
-
+        """
+        <div class="hero">
+            <div class="eyebrow">PAUSE · CHECK · PROCEED SAFELY</div>
+            <div class="hero-title">A safer decision starts<br/>before you tap.</div>
+            <div class="hero-copy">
+                Check a payment, understand a money request,
+                spot OTP/PIN pressure, or review a suspicious message —
+                all in one guided experience.
+            </div>
+        </div>
+        """,
         unsafe_allow_html=True,
-
     )
+
 
 
 
