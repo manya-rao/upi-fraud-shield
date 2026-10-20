@@ -186,31 +186,23 @@ def risk_color(status: str) -> str:
 
 
 
-def show_risk_result(title: str, level: str, explanation: str, action: str, color=None):
 
+def show_risk_result(title: str, level: str, explanation: str, action: str, color=None):
     color = color or risk_color(level)
 
-    st.markdown(
-
-        f"""<div class="result-box">
-
-        <div class="small-label">Safety assessment</div>
-
-        <div class="result-heading" style="color:{color}">{title}</div>
-
-        <div style="color:#dce7f5;line-height:1.6">{explanation}</div>
-
-        <hr style="border-color:#2b3c51;margin:15px 0"/>
-
-        <div class="small-label">Recommended next step</div>
-
-        <div style="margin-top:6px;color:#eaf0f8;line-height:1.6">{action}</div>
-
-        </div>""",
-
-        unsafe_allow_html=True,
-
+    html = (
+        '<div class="result-box">'
+        '<div class="small-label">Safety assessment</div>'
+        f'<div class="result-heading" style="color:{color}">{title}</div>'
+        f'<div style="color:#dce7f5;line-height:1.6">{explanation}</div>'
+        '<hr style="border-color:#2b3c51;margin:15px 0"/>'
+        '<div class="small-label">Recommended next step</div>'
+        f'<div style="margin-top:6px;color:#eaf0f8;line-height:1.6">{action}</div>'
+        '</div>'
     )
+
+    st.markdown(html, unsafe_allow_html=True)
+
 
 
 
@@ -804,19 +796,20 @@ if page == "Home":
 
 elif page == "Before I Pay":
 
+    
     st.markdown(
-
-        """<div class='hero'><div class='eyebrow'>Payment safety · Transaction screening</div>
-
-        <div class='hero-title'>Check before you pay.</div><div class='hero-copy'>
-
-        Use the existing backend to assess the transaction attributes you provide.
-
-        This is a screening aid, not a guarantee of safety.</div></div>""",
-
+        (
+            '<div class="hero">'
+            '<div class="eyebrow">Payment safety · Transaction screening</div>'
+            '<div class="hero-title">Check before you pay.</div>'
+            '<div class="hero-copy">'
+            'Use the existing backend to assess the transaction attributes you provide. '
+            'This is a screening aid, not a guarantee of safety.'
+            '</div></div>'
+        ),
         unsafe_allow_html=True,
-
     )
+
 
 
 
@@ -1246,19 +1239,19 @@ elif page == "Before I Pay":
 
 elif page == "Incoming Money":
 
+    
     st.markdown(
-
-        """<div class='hero'><div class='eyebrow'>Payment request awareness</div>
-
-        <div class='hero-title'>Receiving money should not feel risky.</div>
-
-        <div class='hero-copy'>Understand what an incoming payment or collect
-
-        request means before taking action.</div></div>""",
-
+        (
+            '<div class="hero">'
+            '<div class="eyebrow">Payment request awareness</div>'
+            '<div class="hero-title">Receiving money should not feel risky.</div>'
+            '<div class="hero-copy">'
+            'Understand what an incoming payment or collect request means before taking action.'
+            '</div></div>'
+        ),
         unsafe_allow_html=True,
-
     )
+
 
 
 
@@ -1368,19 +1361,20 @@ elif page == "Incoming Money":
 
 elif page == "OTP & PIN Safety":
 
+    
     st.markdown(
-
-        """<div class='hero'><div class='eyebrow'>Protect your credentials</div>
-
-        <div class='hero-title'>Stop. Think. Never share secrets.</div>
-
-        <div class='hero-copy'>Choose what someone is asking you to do.
-
-        Fraud Shield explains the risk without asking you to enter any secret.</div></div>""",
-
+        (
+            '<div class="hero">'
+            '<div class="eyebrow">Protect your credentials</div>'
+            '<div class="hero-title">Stop. Think. Never share secrets.</div>'
+            '<div class="hero-copy">'
+            'Choose what someone is asking you to do. '
+            'Fraud Shield explains the risk without asking you to enter any secret.'
+            '</div></div>'
+        ),
         unsafe_allow_html=True,
-
     )
+
 
 
 
@@ -1508,19 +1502,20 @@ elif page == "OTP & PIN Safety":
 
 elif page == "Check a Message":
 
+   
     st.markdown(
-
-        """<div class='hero'><div class='eyebrow'>Message safety · Demo analysis</div>
-
-        <div class='hero-title'>Something feels suspicious?</div>
-
-        <div class='hero-copy'>Review the wording for common warning signs.
-
-        The checker uses transparent rules, not a trained message-classification model.</div></div>""",
-
+        (
+            '<div class="hero">'
+            '<div class="eyebrow">Message safety · Demo analysis</div>'
+            '<div class="hero-title">Something feels suspicious?</div>'
+            '<div class="hero-copy">'
+            'Review the wording for common warning signs. '
+            'The checker uses transparent rules, not a trained message-classification model.'
+            '</div></div>'
+        ),
         unsafe_allow_html=True,
-
     )
+
 
 
 
@@ -1658,19 +1653,20 @@ elif page == "Check a Message":
 
 elif page == "My Activity":
 
+   
     st.markdown(
-
-        """<div class='hero'><div class='eyebrow'>Your session</div>
-
-        <div class='hero-title'>Safety activity</div>
-
-        <div class='hero-copy'>Review the checks you explicitly recorded during
-
-        this session. This history is not a bank statement.</div></div>""",
-
+        (
+            '<div class="hero">'
+            '<div class="eyebrow">Your session</div>'
+            '<div class="hero-title">Safety activity</div>'
+            '<div class="hero-copy">'
+            'Review the checks you explicitly recorded during this session. '
+            'This history is not a bank statement.'
+            '</div></div>'
+        ),
         unsafe_allow_html=True,
-
     )
+
 
 
 
@@ -1736,19 +1732,20 @@ elif page == "My Activity":
 
 elif page == "Model Analytics":
 
+    
     st.markdown(
-
-        """<div class='hero'><div class='eyebrow'>Technical view</div>
-
-        <div class='hero-title'>Screening analytics</div>
-
-        <div class='hero-copy'>Explore the results produced by the existing
-
-        transaction endpoint. These are session-level results, not bank-wide statistics.</div></div>""",
-
+        (
+            '<div class="hero">'
+            '<div class="eyebrow">Technical view</div>'
+            '<div class="hero-title">Screening analytics</div>'
+            '<div class="hero-copy">'
+            'Explore the results produced by the existing transaction endpoint. '
+            'These are session-level results, not bank-wide statistics.'
+            '</div></div>'
+        ),
         unsafe_allow_html=True,
-
     )
+
 
 
 
