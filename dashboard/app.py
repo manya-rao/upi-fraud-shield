@@ -30,7 +30,7 @@ st.set_page_config(
 
 
 
-DEFAULT_API_URL = "http://127.0.0.1:8000/api/v1/screen-transaction"
+DEFAULT_API_URL = "https://upi-fraud-shield-3ip6.onrender.com/api/v1/screen-transaction"
 
 
 
@@ -238,9 +238,10 @@ def analyze_message(message: str) -> dict:
 
          "Requests screen sharing or remote access"),
 
-        (r"\b(click here|bi&#x74;**\\.**&#x6C;y|tinyur&#x6C;**\\.**&#x63;om|verify now|claim now)\b",
-
+        (r"\b(click here|bit\.ly|tinyurl\.com|verify now|claim now)\b",
+         
          "Contains a link or call to action that needs verification"),
+
 
         (r"\b(collect request|approve request|request money)\b",
 
